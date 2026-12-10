@@ -29,35 +29,35 @@ select {
 }
 
 .print-button {
-  position: absolute;
+  position: fixed;
   z-index: 10;
-  top: 18px;
-  left: 18px;
-  border: 0;
-  border-radius: 999px;
-  padding: 11px 17px;
-  background: #171717;
-  color: #fff;
-  font-size: 13px;
+  top: 32px;
+  left: 32px;
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  padding: 9px 14px;
+  background: #fff;
+  color: #444;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   transition:
     background-color 150ms ease,
-    transform 150ms ease;
+    border-color 150ms ease;
 }
 
 .print-button:hover {
-  background: #383838;
-  transform: translateY(-1px);
+  border-color: #a8a8a8;
+  background: #f5f5f5;
 }
 
 .print-button:focus-visible {
-  outline: 2px solid #8d8d8d;
-  outline-offset: 3px;
+  outline: 2px solid #444;
+  outline-offset: 2px;
 }
 
 .letter {
-  position: relative;
   width: min(100%, 759px);
   min-height: 100vh;
   margin: 0 auto;
@@ -234,6 +234,13 @@ select {
   margin-top: 19px;
 }
 
+@media (max-width: 1100px) {
+  .print-button {
+    position: static;
+    margin: 28px 0 0 28px;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -247,11 +254,6 @@ select {
 }
 
 @media (max-width: 620px) {
-  .print-button {
-    top: 10px;
-    left: 14px;
-  }
-
   .letter {
     width: 100%;
     padding: 38px clamp(22px, 7vw, 44px) 48px;
@@ -275,7 +277,7 @@ select {
 
 @media print {
   @page {
-    margin: 0.65in;
+    margin: 0.75in;
   }
 
   html,

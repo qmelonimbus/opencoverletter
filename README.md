@@ -6,7 +6,7 @@ This folder is a complete static website. It has no React, package manager, buil
 
 - `index.html` contains the page markup.
 - `styles.css` contains all visual and responsive styles.
-- `script.js` contains field resizing, completed states, dropdown behavior, and signature drawing.
+- `script.js` contains field resizing, completed states, dropdown behavior, signature drawing, and PDF printing.
 
 ## Publish as a new repository
 
