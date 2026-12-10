@@ -7,26 +7,28 @@ function measuredWidth(value, horizontalSpace) {
 }
 
 function resizeInput(input) {
-  input.style.width = measuredWidth(input.value, 28);
+  input.style.width = measuredWidth(input.value, input.classList.contains("is-complete") ? 0 : 28);
 }
 
 function resizeSelect(select) {
   select.style.width = measuredWidth(
     select.value,
-    select.classList.contains("is-complete") ? 20 : 42,
+    select.classList.contains("is-complete") ? 0 : 42,
   );
 }
 
 function updateCompletion(field, initialValue) {
-  field.classList.toggle("is-complete", field.value.trim() !== "" && field.value !== initialValue);
+  const isComplete = field.value.trim() !== "" && field.value !== initialValue;
+  field.classList.toggle("is-complete", isComplete);
+  field.parentElement.classList.toggle("is-complete", isComplete);
 }
 
 document.querySelectorAll(".field-input").forEach(function (input) {
   const initialValue = input.value;
   resizeInput(input);
   input.addEventListener("input", function () {
-    resizeInput(input);
     updateCompletion(input, initialValue);
+    resizeInput(input);
   });
 });
 
@@ -38,6 +40,33 @@ document.querySelectorAll(".field-select").forEach(function (select) {
     resizeSelect(select);
   });
 });
+
+const printButton = document.querySelector(".print-button");
+
+function prepareFieldsForPrint() {
+  document.querySelectorAll(".field").forEach(function (field) {
+    if (!field.dataset.screenWidth) {
+      field.dataset.screenWidth = field.style.width;
+    }
+    field.style.width = measuredWidth(field.value, 0);
+  });
+}
+
+function restoreFieldsAfterPrint() {
+  document.querySelectorAll(".field").forEach(function (field) {
+    if (field.dataset.screenWidth) {
+      field.style.width = field.dataset.screenWidth;
+      delete field.dataset.screenWidth;
+    }
+  });
+}
+
+printButton.addEventListener("click", function () {
+  window.print();
+});
+
+window.addEventListener("beforeprint", prepareFieldsForPrint);
+window.addEventListener("afterprint", restoreFieldsAfterPrint);
 
 const signatureField = document.querySelector(".signature-field");
 const signatureCanvas = signatureField.querySelector("canvas");

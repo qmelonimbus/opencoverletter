@@ -28,7 +28,36 @@ select {
   background: #fff;
 }
 
+.print-button {
+  position: absolute;
+  z-index: 10;
+  top: 18px;
+  left: 18px;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 17px;
+  background: #171717;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.print-button:hover {
+  background: #383838;
+  transform: translateY(-1px);
+}
+
+.print-button:focus-visible {
+  outline: 2px solid #8d8d8d;
+  outline-offset: 3px;
+}
+
 .letter {
+  position: relative;
   width: min(100%, 759px);
   min-height: 100vh;
   margin: 0 auto;
@@ -88,6 +117,13 @@ select {
 .field.is-complete:hover,
 .field.is-complete:focus-visible {
   background: transparent;
+  min-width: 0;
+  padding: 0;
+}
+
+.field-wrap.is-complete {
+  margin-right: 0;
+  margin-left: 0;
 }
 
 .field-input {
@@ -211,6 +247,11 @@ select {
 }
 
 @media (max-width: 620px) {
+  .print-button {
+    top: 10px;
+    left: 14px;
+  }
+
   .letter {
     width: 100%;
     padding: 38px clamp(22px, 7vw, 44px) 48px;
@@ -229,5 +270,67 @@ select {
   .closing-period {
     float: none;
     margin: 0;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.65in;
+  }
+
+  html,
+  body,
+  .cover-letter,
+  .letter {
+    min-height: auto;
+    background: #fff;
+  }
+
+  body {
+    min-width: 0;
+    color: #000;
+  }
+
+  .print-button,
+  .signature-clear,
+  .signature-placeholder,
+  .signature-field:not(.is-complete) {
+    display: none !important;
+  }
+
+  .letter {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .field-wrap,
+  .letter p > .field-wrap {
+    margin: 0;
+    vertical-align: baseline;
+  }
+
+  .field,
+  .field:hover,
+  .field:focus-visible {
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    appearance: none;
+    background: transparent;
+    color: #000;
+    line-height: inherit;
+  }
+
+  .signature-field,
+  .signature-field:hover {
+    background: transparent;
+  }
+
+  .signature-field canvas {
+    outline: 0;
   }
 }
